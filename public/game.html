@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess — Game</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Reconnect banner -->
+  <div class="reconnect-banner" id="reconnect-banner"></div>
+
+  <div class="game-wrap">
+    <!-- Board column -->
+    <div class="board-col">
+
+      <!-- Opponent player bar (top) -->
+      <div class="player-bar" id="bar-top">
+        <span class="pname" id="name-top">Waiting…</span>
+        <span class="clock" id="clock-top">--:--</span>
+      </div>
+
+      <!-- Pieces opponent has captured (my pieces taken) -->
+      <div class="captured-row" id="captured-top"></div>
+
+      <!-- Board -->
+      <div class="board-container">
+        <div id="board"></div>
+        <!-- Waiting overlay (inside board, until both-ready) -->
+        <div class="waiting-overlay" id="waiting-overlay">
+          <p>Waiting for opponent<span class="dots"></span></p>
+        </div>
+      </div>
+
+      <!-- Pieces I have captured (opponent pieces taken) -->
+      <div class="captured-row" id="captured-bottom"></div>
+
+      <!-- My player bar (bottom) -->
+      <div class="player-bar" id="bar-bottom">
+        <span class="pname" id="name-bottom">You</span>
+        <span class="clock" id="clock-bottom">--:--</span>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <h3>Moves</h3>
+      <div class="move-list" id="move-list"></div>
+      <div class="status-line" id="status-line">Waiting for players…</div>
+      <button class="resign-btn" id="resign-btn" style="display:none">Resign</button>
+    </div>
+  </div>
+
+  <!-- Mobile sidebar toggle -->
+  <button class="sidebar-toggle" id="sidebar-toggle" title="Move history">☰</button>
+
+  <!-- Game-over overlay -->
+  <div class="overlay hidden" id="gameover-overlay">
+    <div class="overlay-card">
+      <h2 id="gameover-title">Game Over</h2>
+      <p id="gameover-reason"></p>
+      <div class="overlay-btns">
+        <button id="rematch-btn">Rematch (colours swapped)</button>
+        <button id="lobby-btn">Back to Lobby</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pawn promotion overlay -->
+  <div class="overlay hidden" id="promotion-overlay">
+    <div class="overlay-card promotion-card">
+      <h2>Promote pawn</h2>
+      <div class="promotion-pieces" id="promotion-pieces"></div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/chess.js"></script>
+  <script src="/game.js"></script>
+</body>
+</html>

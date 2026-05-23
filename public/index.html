@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess — Lobby</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="lobby-wrap">
+    <h1 class="lobby-title">♟ Chess</h1>
+
+    <div class="lobby-players">
+      <div class="player-card" id="card-white">
+        <div class="king-icon">♔</div>
+        <div class="color-label">White</div>
+        <input type="text" id="name-white" placeholder="Player name" maxlength="24">
+      </div>
+
+      <button class="swap-btn" id="swap-btn" title="Swap colours">⇄</button>
+
+      <div class="player-card" id="card-black">
+        <div class="king-icon">♚</div>
+        <div class="color-label">Black</div>
+        <input type="text" id="name-black" placeholder="Player name" maxlength="24">
+      </div>
+    </div>
+
+    <div>
+      <p style="text-align:center;color:var(--text-dim);font-size:13px;margin-bottom:10px;">
+        TIME CONTROL
+      </p>
+      <div class="time-row">
+        <button class="time-btn" data-mins="5">5 min</button>
+        <button class="time-btn selected" data-mins="10">10 min</button>
+        <button class="time-btn" data-mins="15">15 min</button>
+        <button class="time-btn" data-mins="30">30 min</button>
+      </div>
+    </div>
+
+    <button class="start-btn" id="start-btn" disabled>Start Game</button>
+
+    <p class="lobby-footer"><a href="/history.html">View game history →</a></p>
+  </div>
+
+  <!-- "Who are you?" modal — shown to the second player when a game starts -->
+  <div id="join-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);align-items:center;justify-content:center;z-index:200">
+    <div class="overlay-card">
+      <h2 style="color:var(--accent)">Game started!</h2>
+      <p style="color:var(--text-dim)">Which player are you?</p>
+      <div id="join-modal-btns" class="overlay-btns" style="flex-direction:column;gap:12px"></div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/lobby.js"></script>
+</body>
+</html>

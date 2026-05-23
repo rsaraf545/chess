@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess — History</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="history-wrap">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <h1>♟ Game History</h1>
+      <a href="/">← Back to Lobby</a>
+    </div>
+
+    <input type="text" class="search-box" id="search-box" placeholder="Filter by player name…">
+
+    <div class="filter-row" id="filter-row">
+      <button class="filter-chip active" data-filter="all">All</button>
+      <button class="filter-chip" data-filter="white">White won</button>
+      <button class="filter-chip" data-filter="black">Black won</button>
+      <button class="filter-chip" data-filter="draw">Draws</button>
+      <button class="filter-chip" data-filter="resignation">Resigned</button>
+    </div>
+
+    <div id="game-list"></div>
+
+    <div class="pagination" id="pagination"></div>
+  </div>
+
+  <script src="/history.js"></script>
+</body>
+</html>
