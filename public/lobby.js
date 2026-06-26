@@ -64,6 +64,16 @@
 
     makeBtn('♔', white);
     makeBtn('♚', black);
+
+    // "Start a new game instead" link
+    const newGameLink = document.createElement('button');
+    newGameLink.style.cssText = 'background:none;border:none;color:var(--text-dim);font-size:13px;cursor:pointer;margin-top:8px;text-decoration:underline;';
+    newGameLink.textContent = 'Start a new game instead';
+    newGameLink.addEventListener('click', () => {
+      joinModal.style.display = 'none';
+    });
+    joinBtns.appendChild(newGameLink);
+
     joinModal.style.display = 'flex';
   }
 
